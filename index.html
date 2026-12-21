@@ -2292,14 +2292,45 @@
     });
 
     // 8. Heart counter
+    const HEART_API_URL = 'https://script.google.com/macros/s/AKfycbx40hXsxwxtyxUdEwhUsJWJJW7FKfQvXXVcyyy0iUh-trM_Qya5lsgUrZ8c_XhFI2AQ/exec';
     const heartCountEl = document.getElementById('heartCount');
+    const heartBtn = document.getElementById('heartBtn');
     let hearts = parseInt(localStorage.getItem('heart_count') || '0', 10);
+    if (!Number.isFinite(hearts) || hearts < 0) hearts = 0;
     heartCountEl.textContent = hearts;
-    document.getElementById('heartBtn').addEventListener('click', () => {
-      hearts += 1;
+
+    let heartSeq = 0;
+    const saveHearts = (value) => {
+      hearts = value;
       heartCountEl.textContent = hearts;
       localStorage.setItem('heart_count', String(hearts));
+    };
+    const readHeartCount = (res) => res.json().then((data) => {
+      const count = data ? Number(data.count) : NaN;
+      return Number.isFinite(count) && count >= 0 ? Math.floor(count) : null;
+    });
+
+    // Show the shared count; the local value stays on screen until this answers.
+    const initialHeartSeq = heartSeq;
+    fetch(HEART_API_URL, { cache: 'no-store' })
+      .then(readHeartCount)
+      .then((count) => {
+        if (count === null || initialHeartSeq !== heartSeq) return;
+        saveHearts(count);
+      })
+      .catch(() => {});
+
+    heartBtn.addEventListener('click', () => {
+      const seq = ++heartSeq;
+      saveHearts(hearts + 1);
       showToast('축하의 마음이 전해졌어요 🤍');
+      fetch(HEART_API_URL + '?action=inc', { cache: 'no-store' })
+        .then(readHeartCount)
+        .then((count) => {
+          if (count === null || seq !== heartSeq) return;
+          saveHearts(count);
+        })
+        .catch(() => {});
     });
   </script>
 </body>
