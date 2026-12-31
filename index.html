@@ -585,10 +585,15 @@
       overflow-x: auto;
       overflow-y: hidden;
       scroll-snap-type: x mandatory;
-      padding: 0 14%;
+      padding: 0;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-x pan-y;
+    }
+    .gallery-track::before,
+    .gallery-track::after {
+      content: '';
+      flex: 0 0 calc(14% - 12px);
     }
     .gallery-track::-webkit-scrollbar {
       display: none;
