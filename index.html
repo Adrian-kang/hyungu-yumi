@@ -1585,7 +1585,7 @@
     <!-- 6. RSVP -->
     <section class="band" id="rsvp">
       <h2 class="sec-title-script">RSVP</h2>
-      <p class="rsvp-desc">귀한 걸음에 부족함 없이 모실 수 있도록<br />참석 여부를 미리 전해주세요.</p>
+      <p class="rsvp-desc">소중한 분들을 정성껏 모실 수 있도록<br />참석 여부를 미리 알려 주시면 감사하겠습니다.</p>
 
       <form class="rsvp-form" id="rsvpForm">
         <span class="field-label">어느 쪽 하객이신가요?</span>
@@ -1595,7 +1595,7 @@
         </div>
 
         <label class="field-label" for="rsvpName">성함</label>
-        <input type="text" id="rsvpName" class="text-input" placeholder="성함을 입력해 주세요" />
+        <input type="text" id="rsvpName" class="text-input" placeholder="성함을 입력해 주세요." />
 
         <label class="field-label" for="rsvpCount">동행 인원 (본인 포함)</label>
         <input type="number" id="rsvpCount" class="text-input" min="1" max="10" value="1" />
@@ -2152,6 +2152,28 @@
     const rsvpFormEl = document.getElementById('rsvpForm');
     const rsvpBtn = rsvpFormEl.querySelector('.btn-submit');
     let rsvpSending = false;
+
+    const rsvpPhoneEl = document.getElementById('rsvpPhone');
+    if (rsvpPhoneEl) {
+      rsvpPhoneEl.addEventListener('input', (e) => {
+        const digits = e.target.value.replace(/[^0-9]/g, '').slice(0, 11);
+        let formatted = digits;
+        if (digits.startsWith('02') && digits.length >= 5) {
+          formatted = digits.length <= 5
+            ? `${digits.slice(0, 2)}-${digits.slice(2)}`
+            : digits.length <= 9
+              ? `${digits.slice(0, 2)}-${digits.slice(2, 5)}-${digits.slice(5)}`
+              : `${digits.slice(0, 2)}-${digits.slice(2, 6)}-${digits.slice(6)}`;
+        } else if (digits.startsWith('0') && digits.length >= 5) {
+          formatted = digits.length <= 7
+            ? `${digits.slice(0, 3)}-${digits.slice(3)}`
+            : digits.length <= 10
+              ? `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`
+              : `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+        }
+        e.target.value = formatted;
+      });
+    }
 
     rsvpFormEl.addEventListener('submit', (e) => {
       e.preventDefault();
