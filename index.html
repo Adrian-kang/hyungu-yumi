@@ -124,8 +124,8 @@
     .cover {
       position: relative;
       width: 100%;
-      height: min(100svh, 900px);
-      min-height: 640px;
+      height: min(74svh, 660px);
+      min-height: 500px;
       overflow: hidden;
       background: #1a1714;
       color: #F6EDD9;
@@ -146,9 +146,10 @@
       z-index: 1;
       background: linear-gradient(
         to bottom,
-        rgba(20, 18, 15, 0.42) 0%,
-        rgba(20, 18, 15, 0) 22%,
-        rgba(20, 18, 15, 0) 42%,
+        rgba(20, 18, 15, 0.18) 0%,
+        rgba(20, 18, 15, 0.34) 19%,
+        rgba(20, 18, 15, 0.30) 31%,
+        rgba(20, 18, 15, 0.04) 46%,
         rgba(20, 18, 15, 0.72) 74%,
         rgba(20, 18, 15, 0.92) 100%
       );
@@ -156,7 +157,7 @@
     }
     .cover-top {
       position: absolute;
-      top: calc(40px + env(safe-area-inset-top));
+      top: 14.5%;
       left: 0;
       right: 0;
       z-index: 2;
@@ -167,9 +168,9 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 0;
+      bottom: 14.5%;
       z-index: 2;
-      padding: 0 24px calc(40px + env(safe-area-inset-bottom));
+      padding: 0 24px;
       text-align: center;
     }
     .cover-title {
@@ -198,7 +199,10 @@
       font-weight: 500;
       -webkit-text-stroke: 0.45px rgba(240, 206, 128, 0.9);
       font-size: clamp(32px, 11vw, 52px);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.06em;
+      word-spacing: -0.14em;
+      transform: scaleY(1.08);
+      transform-origin: center top;
       white-space: nowrap;
       text-transform: uppercase;
       color: rgba(240, 206, 128, 0.9);
@@ -206,7 +210,7 @@
     }
     .cover-title-ko {
       display: block;
-      margin: 4px 0 0;
+      margin: 7px 0 0;
       text-align: right;
       font-family: 'Hahmlet', serif;
       font-size: 12px;
